@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>AI English Trainer</title>
+
+  <!-- ✅ ADD STYLE HERE -->
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+    textarea {
+      width: 300px;
+      height: 100px;
+    }
+    button {
+      padding: 10px;
+    }
+  </style>
+
+</head>
+<body>
+
+<h2>AI English Trainer</h2>
+
+<textarea id="input" placeholder="Type your sentence..."></textarea><br><br>
+
+<button onclick="send()">Check</button>
+
+<p id="output"></p><script>
+async function send() {
+  alert("Button clicked");
+
+  let text = document.getElementById("input").value;
+
+  try {
+    let res = await fetch("https://script.google.com/macros/s/AKfycbzOjmF4iCPjW-v20Jgum3a9R8zgGQ31Vwn6taKPlHpibPBuaQk0BqsaJQv5CTMjCZs5-Q/exec", {
+      method: "POST",
+      body: text
+    });
+
+    let data = await res.text();
+    alert("Response received");
+    document.getElementById("output").innerText = data;
+
+  } catch (err) {
+    alert("ERROR: " + err);
+  }
+}
+</script>
+
+</body>
+</html>
